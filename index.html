@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>For Zainishba Noor ✦ My Forever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@100;200;300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  /* STRICT DEEP BLACK/BLUE + PROPER NEON CYAN THEME */
+  --bg-dark: #03060a;       /* Deepest space background */
+  --light-blue: #b0e8ff;    /* Soft icy blue */
+  --glow-blue: #00e5ff;     /* PROPER Sharp Neon Cyan/Blue */
+  --text-main: #f8fafc;     /* Off-white */
+  --text-muted: #8cd6f5;    /* Muted neon */
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg-dark); 
+  color: var(--text-main);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  min-height: 100vh;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cur-dot {
+  width: 8px; height: 8px; background: var(--light-blue);
+  box-shadow: 0 0 10px var(--glow-blue);
+  border-radius: 50%; position: fixed; top:0; left:0;
+  pointer-events: none; z-index: 9999;
+  transition: width .2s, height .2s, background .3s; 
+}
+#cur-ring {
+  width: 40px; height: 40px; border: 1.5px solid var(--glow-blue);
+  box-shadow: inset 0 0 10px rgba(0,229,255,0.2), 0 0 10px rgba(0,229,255,0.2);
+  border-radius: 50%; position: fixed; top:0; left:0;
+  pointer-events: none; z-index: 9998; transition: border-color 0.3s;
+}
+@media (pointer: coarse) {
+  body { cursor: auto !important; }
+  #cur-dot, #cur-ring { display: none !important; }
+  a, button, .quality-card, #hero-bunny { cursor: pointer !important; }
+}
+
+/* ── MODERN TRUE SHIMMER EFFECT ── */
+.shimmer-text {
+  font-family: 'Dancing Script', cursive; 
+  background: linear-gradient(90deg, var(--glow-blue) 0%, #ffffff 50%, var(--glow-blue) 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 3s linear infinite;
+  display: inline-block;
+  padding: 5px 15px; /* So the italic text doesn't cut off */
+  filter: drop-shadow(0 0 8px rgba(0,229,255,0.3)); /* Subtle shadow, not overwhelming glow */
+}
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* ── NOISE & STARS ── */
+.noise {
+  position: fixed; inset:0; pointer-events: none; z-index: 1; opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#star-canvas { position: fixed; inset:0; pointer-events: none; z-index: 0; }
+
+/* ── PRELOADER ── */
+#preloader {
+  position: fixed; inset:0; z-index: 99999;
+  background: var(--bg-dark);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 1s ease, visibility 1s;
+}
+.pl-bunny-wrap { position: relative; width: 140px; height: 140px; margin-bottom: 2rem; }
+.pl-bunny { animation: bunnyBounce 0.6s ease-in-out infinite alternate; filter: drop-shadow(0 0 15px rgba(0,229,255,0.4)); }
+@keyframes bunnyBounce { from { transform: translateY(0); } to { transform: translateY(-18px); } }
+.pl-shadow { width: 60px; height: 12px; background: rgba(0,229,255,0.15); border-radius: 50%; margin: 0 auto; animation: shadowPulse 0.6s ease-in-out infinite alternate; filter: blur(3px); }
+@keyframes shadowPulse { from { transform: scaleX(1); opacity: 0.8; } to { transform: scaleX(0.6); opacity: 0.3; } }
+.pl-hearts { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; }
+.pl-heart { position: absolute; color: var(--glow-blue); font-size: 16px; text-shadow: 0 0 10px var(--glow-blue); animation: floatUp 2s ease-in-out infinite; opacity: 0; }
+@keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-80px) scale(1.2) rotate(20deg); } }
+.pl-text { font-family: 'Cormorant Garamond', serif; font-size: 1rem; letter-spacing: 0.5em; color: var(--light-blue); text-transform: uppercase; font-weight: 600; margin-top: 1.5rem; text-shadow: 0 0 10px rgba(0,229,255,0.5); }
+.pl-subtext { font-size: 0.65rem; letter-spacing: 0.3em; color: var(--glow-blue); text-transform: uppercase; margin-top: 0.5rem; font-weight: 500; }
+
+/* ── MODERN FLOATING PILL NAV ── */
+nav {
+  position: fixed; top: 25px; left: 50%; transform: translateX(-50%); z-index: 500;
+  padding: 1rem 2.5rem; display: flex; align-items: center; justify-content: space-between;
+  background: rgba(6,11,20,0.4); 
+  backdrop-filter: blur(15px); 
+  border: 1px solid rgba(0,229,255,0.15);
+  border-radius: 50px;
+  width: 90%; max-width: 1000px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 15px rgba(0,229,255,0.05);
+  transition: all 0.4s ease;
+}
+nav:hover {
+  background: rgba(6,11,20,0.6);
+  border-color: rgba(0,229,255,0.3);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 0 20px rgba(0,229,255,0.1);
+}
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; letter-spacing: 0.2em; color: var(--text-main); text-transform: uppercase; font-style: italic; font-weight: 600; }
+.nav-logo span { color: var(--glow-blue); font-weight: 700; text-shadow: 0 0 10px rgba(0,229,255,0.4); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { font-size: .75rem; letter-spacing: .2em; color: var(--light-blue); text-decoration: none; text-transform: uppercase; transition: color .3s, text-shadow 0.3s; position: relative; font-weight: 600; opacity: 0.8; }
+.nav-links a::after { content:''; position:absolute; bottom:-6px; left:0; right:0; height: 2px; background: var(--glow-blue); transform: scaleX(0); transform-origin: right; transition: transform .4s ease; box-shadow: 0 0 10px var(--glow-blue); }
+.nav-links a:hover { color: #fff; opacity: 1; text-shadow: 0 0 10px var(--glow-blue); }
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-toggle span { width: 24px; height: 2px; background: var(--light-blue); transition: all 0.3s; display: block; box-shadow: 0 0 5px var(--glow-blue); }
+
+.nav-mobile { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(3,6,10,0.98); backdrop-filter: blur(15px); z-index: 490; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+.nav-mobile.open { display: flex; }
+.nav-mobile a { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-style: italic; color: var(--light-blue); text-decoration: none; letter-spacing: 0.1em; font-weight: 600; text-shadow: 0 0 15px rgba(0,229,255,0.3); }
+
+/* ── HERO ── */
+#hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 10; padding: clamp(6rem,12vw,8rem) 1.5rem 2rem; text-align: center; overflow: hidden; }
+
+.hero-eyebrow { font-size: clamp(0.65rem, 2vw, 0.75rem); letter-spacing: .5em; color: var(--glow-blue); text-transform: uppercase; margin-bottom: 2rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 15px; }
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 30px; height: 1.5px; background: var(--glow-blue); box-shadow: 0 0 10px var(--glow-blue); }
+
+/* Adjusted Name Size to be elegant */
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300; line-height: 1.2; letter-spacing: -.01em; color: var(--text-main); margin-bottom: 1.5rem; }
+.hero-title .name-container { font-size: clamp(3rem, 8vw, 6rem); display: block; margin-top: 10px;}
+
+.hero-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 3vw, 1.4rem); font-style: italic; color: var(--light-blue); max-width: 600px; line-height: 1.8; margin: 0 auto 3rem; font-weight: 300; }
+
+.btn-primary { display: inline-flex; align-items: center; gap: .8rem; padding: 1rem 2.5rem; background: rgba(0,229,255,0.05); backdrop-filter: blur(10px); color: var(--light-blue); font-family: 'Montserrat', sans-serif; font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600; text-decoration: none; border-radius: 30px; border: 1px solid var(--glow-blue); transition: all .4s; position: relative; overflow: hidden; box-shadow: 0 0 15px rgba(0,229,255,0.1); }
+.btn-primary::before { content: ''; position: absolute; inset: 0; background: rgba(0,229,255,0.15); transform: scaleX(0); transform-origin: right; transition: transform .4s; }
+.btn-primary:hover::before { transform: scaleX(1); transform-origin: left; }
+.btn-primary span, .btn-primary svg { position: relative; z-index: 1; transition: transform 0.3s; }
+.btn-primary:hover { box-shadow: 0 5px 25px rgba(0,229,255,0.3); transform: translateY(-3px); color: #fff; border-color: var(--light-blue); }
+.btn-primary:hover svg { transform: translateX(5px); }
+
+/* SVG Animals (Strictly Neon Blue) */
+#hero-bunny { position: absolute; right: 10%; bottom: 15%; transition: transform 0.3s; }
+#hero-cat { position: absolute; left: 8%; top: 30%; }
+#hero-bunny svg, #hero-cat svg { filter: drop-shadow(0 0 15px rgba(0,229,255,0.3)); }
+#hero-bunny:hover, #hero-cat:hover { transform: scale(1.1); filter: drop-shadow(0 0 25px rgba(0,229,255,0.6)); }
+
+/* ── REVEAL CLASSES (Animations repeat on scroll) ── */
+.reveal { opacity:0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1); }
+.reveal.active { opacity:1; transform: translateY(0); }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+
+/* ── ABOUT SECTION ── */
+#about { position: relative; z-index: 10; padding: 6rem 1.5rem; background: var(--bg-dark); }
+.about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+.section-label { font-size: clamp(0.65rem, 2vw, 0.75rem); letter-spacing: .4em; color: var(--glow-blue); text-transform: uppercase; margin-bottom: 1.5rem; font-weight: 600; display: flex; align-items: center; gap: 1rem; }
+.section-label::before { content: ''; width: 40px; height: 2px; background: var(--glow-blue); display: inline-block; box-shadow: 0 0 8px var(--glow-blue); }
+
+.about-img-wrap { position: relative; width: 100%; max-width: 400px; margin: 0 auto; }
+.about-img-frame {
+  width: 100%; aspect-ratio: 3/4; border: 1px solid rgba(0,229,255,0.3); border-radius: 8px; overflow: hidden;
+  background: rgba(6,11,20,0.8); backdrop-filter: blur(10px); position: relative; 
+  transform: translateY(0); transition: all 0.6s; box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,229,255,0.05);
+}
+.about-img-wrap:hover .about-img-frame { transform: translateY(-10px); box-shadow: 0 25px 45px rgba(0,0,0,0.6), 0 0 30px rgba(0,229,255,0.2); border-color: var(--glow-blue); }
+.about-img-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; color: var(--text-muted); font-weight: 300; gap:1rem; text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; background: rgba(0,229,255,0.02); }
+
+.corner-accent { position: absolute; width: 60px; height: 60px; transition: all 0.5s; z-index: 2;}
+.corner-accent.tl { top: -15px; left: -15px; border-top: 2px solid var(--glow-blue); border-left: 2px solid var(--glow-blue); border-top-left-radius: 4px; box-shadow: inset 2px 2px 5px rgba(0,229,255,0.2); }
+.corner-accent.br { bottom: -15px; right: -15px; border-bottom: 2px solid var(--light-blue); border-right: 2px solid var(--light-blue); border-bottom-right-radius: 4px; box-shadow: inset -2px -2px 5px rgba(0,229,255,0.2); }
+
+.img-sticker { position: absolute; bottom: -20px; right: -20px; z-index: 5; animation: stickerWiggle 4s ease-in-out infinite; filter: drop-shadow(0 0 15px rgba(0,229,255,0.3)); }
+@keyframes stickerWiggle { 0%,100%{ transform: rotate(12deg) scale(1); } 50%{ transform: rotate(18deg) scale(1.1); } }
+
+.about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text-main); text-shadow: 0 0 20px rgba(0,229,255,0.1); }
+.about-text p { font-size: clamp(0.9rem, 2vw, 1rem); line-height: 1.9; color: var(--light-blue); margin-bottom: 1.5rem; font-weight: 300; opacity: 0.8; }
+.blue-divider { width: 70px; height: 2px; background: linear-gradient(to right, var(--glow-blue), transparent); margin: 2rem 0; border-radius: 2px; box-shadow: 0 0 10px var(--glow-blue); }
+
+.blockquote { border-left: 2px solid var(--glow-blue); padding: 1.5rem; margin: 2rem 0; background: linear-gradient(to right, rgba(0,229,255,0.05), transparent); border-radius: 0 8px 8px 0; }
+.blockquote q { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 3vw, 1.25rem); font-style: italic; font-weight: 300; color: var(--text-main); line-height: 1.6; quotes: none; }
+.blockquote cite { display: block; margin-top: 1rem; font-size: .7rem; letter-spacing: .25em; color: var(--text-muted); text-transform: uppercase; font-weight: 300; }
+
+/* ── QUALITIES ── */
+#qualities { position: relative; z-index: 10; padding: 6rem 1.5rem; background: var(--bg-dark); border-top: 1px solid rgba(0,229,255,0.05); border-bottom: 1px solid rgba(0,229,255,0.05); }
+.qualities-inner { max-width: 1100px; margin: 0 auto; }
+.qualities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 4rem; }
+
+.quality-card { padding: 2.5rem 1.5rem; border: 1px solid rgba(0,229,255,0.15); border-radius: 12px; background: rgba(6,11,20,0.6); backdrop-filter: blur(10px); transition: all .4s; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+.quality-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent, var(--glow-blue), transparent); transform: scaleX(0); transition: transform .5s ease; box-shadow: 0 0 10px var(--glow-blue); }
+.quality-card:hover::before { transform: scaleX(1); }
+.quality-card:hover { border-color: var(--glow-blue); transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(0,229,255,0.1); background: rgba(6,11,20,0.8); }
+.quality-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; color: var(--glow-blue); transition: transform 0.4s; text-shadow: 0 0 15px rgba(0,229,255,0.4); }
+.quality-card:hover .quality-icon { transform: scale(1.2); color: var(--text-main); text-shadow: 0 0 20px #fff; }
+.quality-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--text-main); margin-bottom: 1rem; }
+.quality-desc { font-size: .95rem; line-height: 1.8; color: var(--light-blue); font-weight: 300; opacity: 0.8; }
+
+/* ── PARALLAX MARQUEE ── */
+.marquee-wrap { overflow: hidden; padding: 2rem 0; background: var(--bg-dark); position: relative; z-index: 10; border-top: 1px solid rgba(0,229,255,0.1); border-bottom: 1px solid rgba(0,229,255,0.1); }
+.marquee-track { display: flex; gap: 3rem; white-space: nowrap; animation: marqueeScroll 25s linear infinite; }
+.marquee-track:nth-child(2) { animation-direction: reverse; margin-top: 10px; }
+@keyframes marqueeScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-item { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--light-blue); letter-spacing: .25em; text-transform: uppercase; flex-shrink: 0; font-weight: 300; text-shadow: 0 0 15px rgba(0,229,255,0.8); }
+.marquee-item span { color: var(--glow-blue); margin: 0 1rem; }
+
+/* ── CTA ── */
+#cta { position: relative; z-index: 10; padding: 6rem 1.5rem; text-align: center; background: var(--bg-dark); }
+#cta h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300; color: var(--text-main); margin-bottom: 1.5rem; line-height: 1.1; text-shadow: 0 0 20px rgba(0,229,255,0.1); }
+.cta-sub { font-size: clamp(0.9rem, 2vw, 1rem); color: var(--light-blue); line-height: 1.9; max-width: 550px; margin: 0 auto 3rem; font-weight: 300; opacity: 0.8; }
+
+.cta-btn-row { display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; }
+.btn-ghost { border: 1px solid rgba(0,229,255,0.4); color: var(--light-blue); padding: 1rem 2.5rem; font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; text-decoration: none; border-radius: 30px; display: inline-flex; align-items: center; gap: .8rem; font-weight: 600; transition: all .3s; background: transparent; font-family: 'Montserrat', sans-serif; }
+.btn-ghost:hover { background: rgba(0,229,255,0.1); color: #fff; border-color: var(--glow-blue); transform: translateY(-3px); box-shadow: 0 5px 20px rgba(0,229,255,0.2); }
+
+.click-star { position: fixed; pointer-events: none; z-index: 9000; font-size: 18px; animation: starPop .8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; text-shadow: 0 0 15px var(--glow-blue); }
+@keyframes starPop { 0% {transform:scale(0) rotate(0); opacity:1;} 100% {transform:scale(1.5) rotate(180deg) translate(var(--tx),var(--ty)); opacity:0;} }
+
+footer { padding: 3rem 1.5rem; text-align: center; border-top: 1px solid rgba(0,229,255,0.05); font-size: .65rem; letter-spacing: .3em; color: var(--text-muted); text-transform: uppercase; position: relative; z-index: 10; background: var(--bg-dark); font-weight: 300; opacity: 0.7; }
+footer span { color: var(--light-blue); font-weight: 400; text-shadow: 0 0 5px rgba(0,229,255,0.5); }
+
+/* ── MOBILE RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 0.8rem 1.2rem; width: 95%; top: 15px; border-radius: 30px; }
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  #hero-bunny { right: -5%; bottom: 10%; transform: scale(0.7); }
+  #hero-cat { left: -5%; top: 20%; transform: scale(0.7); }
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+  .section-label { justify-content: center; }
+  .section-label::before { display: none; }
+  .blue-divider { margin: 1.5rem auto; }
+  .blockquote { border-left: none; border-top: 1px solid rgba(0,229,255,0.2); border-bottom: 1px solid rgba(0,229,255,0.2); border-radius: 0; padding: 1.5rem 0; background: transparent; }
+  .cta-btn-row { flex-direction: column; width: 100%; gap: 1rem; }
+  .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<div class="noise"></div>
+<canvas id="star-canvas"></canvas>
+
+<div id="preloader">
+  <div class="pl-bunny-wrap">
+    <div class="pl-hearts" id="plHearts"></div>
+    <svg class="pl-bunny" width="120" height="130" viewBox="0 0 120 130">
+      <ellipse cx="60" cy="90" rx="35" ry="32" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <circle cx="60" cy="58" r="26" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M42 38 Q35 8 44 4 Q53 0 52 38" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M43.5 36 Q38 12 45 8 Q51 4 50.5 36" fill="rgba(0,229,255,0.1)"/>
+      <path d="M78 38 Q85 8 76 4 Q67 0 68 38" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M76.5 36 Q82 12 75 8 Q69 4 69.5 36" fill="rgba(0,229,255,0.1)"/>
+      <circle cx="52" cy="54" r="3.5" fill="#b0e8ff"/>
+      <circle cx="68" cy="54" r="3.5" fill="#b0e8ff"/>
+      <ellipse cx="60" cy="61" rx="3" ry="2" fill="#00e5ff"/>
+      <path d="M56 65 Q60 69 64 65" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M55 82 Q55 79 58 79 Q60 79 60 81 Q60 79 62 79 Q65 79 65 82 Q65 85 60 88 Q55 85 55 82" fill="rgba(0,229,255,0.3)" opacity="0.8"/>
+    </svg>
+  </div>
+  <div class="pl-shadow"></div>
+  <div class="pl-text shimmer-text" style="font-size: 1.2rem; padding:0;">Gathering Stardust</div>
+  <div class="pl-subtext">For Zainishba Noor · My Forever</div>
+</div>
+
+
+<section id="hero">
+  <div id="hero-bunny" class="reveal reveal-d1">
+    <svg width="120" height="130" viewBox="0 0 120 130">
+      <ellipse cx="60" cy="90" rx="35" ry="32" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <circle cx="60" cy="58" r="26" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M42 38 Q35 8 44 4 Q53 0 52 38" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M43.5 36 Q38 12 45 8 Q51 4 50.5 36" fill="rgba(0,229,255,0.1)"/>
+      <path d="M78 38 Q85 8 76 4 Q67 0 68 38" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M76.5 36 Q82 12 75 8 Q69 4 69.5 36" fill="rgba(0,229,255,0.1)"/>
+      <circle cx="52" cy="54" r="3.5" fill="#b0e8ff"/>
+      <circle cx="68" cy="54" r="3.5" fill="#b0e8ff"/>
+      <ellipse cx="60" cy="61" rx="3" ry="2" fill="#00e5ff"/>
+      <path d="M56 64 Q60 68 64 64" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  
+  <div id="hero-cat" class="reveal reveal-d2">
+    <svg width="100" height="100" viewBox="0 0 100 100">
+      <circle cx="50" cy="58" r="32" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M30 36 Q22 10 32 8 Q42 6 40 36" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M70 36 Q78 10 68 8 Q58 6 60 36" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+      <circle cx="40" cy="56" r="4" fill="#b0e8ff"/>
+      <circle cx="60" cy="56" r="4" fill="#b0e8ff"/>
+      <ellipse cx="50" cy="63" rx="3" ry="2" fill="#00e5ff"/>
+      <path d="M46 67 Q50 71 54 67" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div style="position:relative;z-index:2;">
+    <p class="hero-eyebrow reveal">✦ Written with Love · For My Forever ✦</p>
+    <h1 class="hero-title reveal reveal-d1">
+      Happy Birthday<br/>
+      <span class="name-container shimmer-text">Zainishba Noor</span>
+    </h1>
+    <p class="hero-quote reveal reveal-d2">
+      "She is too fond of books, and it has turned her brain."
+      <br/><small style="font-style:normal;font-size:.82em;opacity:.6;letter-spacing:.2em;font-family:'Montserrat',sans-serif;font-weight:300;color:var(--glow-blue); margin-top: 10px; display: inline-block;">— Louisa May Alcott</small>
+    </p>
+    <a href="chapter1.html" class="btn-primary reveal reveal-d2">
+      <span>Begin the Experience</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track" id="m1"></div>
+</div>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <div class="corner-accent tl"></div>
+      <div class="about-img-frame">
+        <!-- 📸 PICTURE 1 (index.html - About Section): Yahan Zainishba Noor ki koi bhi pasandida photo lagao. src="your-photo.jpg" mein apni image ka naam likhein. -->
+        <img src="1.jpeg" alt="Zainishba Noor" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="about-img-placeholder" style="display:none;">
+          <div style="font-size:3.5rem; color: var(--glow-blue); text-shadow: 0 0 15px rgba(0,229,255,0.5);">◈</div>
+          <div>📸 Photo 1 Yahan</div>
+          <div style="font-size:.65rem; font-weight:300; text-transform:none; max-width:140px; text-align:center; line-height:1.6">src="your-photo.jpg" mein apni image lagao</div>
+        </div>
+      </div>
+      <div class="corner-accent br"></div>
+      <div class="img-sticker">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="38" fill="#03060a" stroke="#00e5ff" stroke-width="1.5"/>
+          <circle cx="40" cy="43" r="22" fill="rgba(0,229,255,0.05)" stroke="#00e5ff" stroke-width="1"/>
+          <path d="M26 34 Q21 18 29 16 Q36 14 34 34" fill="#03060a" stroke="#00e5ff" stroke-width="1"/>
+          <path d="M54 34 Q59 18 51 16 Q44 14 46 34" fill="#03060a" stroke="#00e5ff" stroke-width="1"/>
+          <circle cx="33" cy="42" r="3" fill="#b0e8ff"/>
+          <circle cx="47" cy="42" r="3" fill="#b0e8ff"/>
+          <ellipse cx="40" cy="47" rx="3" ry="2" fill="#00e5ff"/>
+          <path d="M36 51 Q40 55 44 51" fill="none" stroke="#00e5ff" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-label reveal">The Beginning</div>
+      <h2 class="reveal">Where an Interview<br/>Became <span class="shimmer-text" style="font-size: 1.1em; padding: 0 5px;">Something</span><br/>More.</h2>
+      <div class="blue-divider reveal"></div>
+      <p class="reveal reveal-d1">
+        It began in the most ordinary of settings — a management interview for AUCIS. 
+        You walked in composed, answered every question with the precision of someone 
+        who had already thought ten steps ahead. I was supposed to be assessing you. 
+        Instead, I left thinking I had just met someone rather exceptional.
+      </p>
+      <p class="reveal reveal-d2">
+        A few months of knowing you has been an education in itself. 
+        There is a particular kind of person who is both warm and guarded, 
+        both brilliant and unassuming. That rare contradiction is what makes you 
+        genuinely fascinating to know.
+      </p>
+
+      <div class="blockquote reveal reveal-d2">
+        <q>She is a friend of my mind. She gather me, man. The pieces I am, 
+        she gather them and give them back to me in all the right order.</q>
+        <cite>— Toni Morrison, Beloved</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qualities">
+  <div class="qualities-inner">
+    <div style="text-align:center;margin-bottom:1rem;">
+      <div class="section-label reveal" style="justify-content:center;">The Rare Ones</div>
+      <h2 class="reveal" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:300;color:var(--text-main); text-shadow: 0 0 15px rgba(0,229,255,0.2);">
+        What makes you <span class="shimmer-text" style="font-size: 1.1em; padding: 0 10px;">unforgettable</span>
+      </h2>
+    </div>
+    <div class="qualities-grid">
+      <div class="quality-card reveal">
+        <span class="quality-icon">◈</span>
+        <div class="quality-title">The Sharpest Mind</div>
+        <p class="quality-desc">There is an intelligence in you that is not loud, not performative — it simply cuts through the noise. In a room full of noise, yours is the voice that says the one thing worth hearing.</p>
+      </div>
+      <div class="quality-card reveal reveal-d1">
+        <span class="quality-icon">✦</span>
+        <div class="quality-title">The Quiet Warmth</div>
+        <p class="quality-desc">Beneath the composed exterior lives a warmth that is earned, not given freely. That rarity makes the moments you choose to be kind feel like genuine gifts.</p>
+      </div>
+      <div class="quality-card reveal reveal-d2">
+        <span class="quality-icon">◇</span>
+        <div class="quality-title">The Graceful Resolve</div>
+        <p class="quality-desc">You carry complexity with a kind of grace that is difficult to teach and impossible to fake. That self-possession — especially at your age — is genuinely admirable.</p>
+      </div>
+    </div>
+    <div class="blockquote reveal" style="max-width:750px;margin:4rem auto 0;text-align:center;border-left:none;border-top:1px solid rgba(0,229,255,0.15);border-bottom:1px solid rgba(0,229,255,0.15);padding:2.5rem 1.5rem;border-radius:12px; background: rgba(6,11,20,0.5); backdrop-filter: blur(10px);">
+      <q style="font-size:1.4rem;">"You are not a drop in the ocean. You are the entire ocean in a drop."</q>
+      <cite>— Rumi</cite>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track" id="m2" style="animation-direction:reverse;"></div>
+</div>
+
+<section id="cta">
+  <div class="section-label reveal" style="justify-content:center;">Continue The Journey</div>
+  <h2 class="reveal">There's more<br/><span class="shimmer-text" style="font-size: 1.1em; padding: 0 10px;">inside.</span></h2>
+  <p class="cta-sub reveal reveal-d1">
+    This is only the beginning. A surprise built with care, 
+    returning with every heartbeat — because the one you love deserves to feel it
+    not just sometimes, but every single day.
+  </p>
+  <div class="cta-btn-row reveal reveal-d2">
+    <a href="chapter1.html" class="btn-primary">
+      <span>Begin the Chapters</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="letter.html" class="btn-ghost">Read the Letter</a>
+  </div>
+</section>
+
+<footer>
+  <p>Built with love &amp; every heartbeat &nbsp;·&nbsp; <span>Shahabuddin Ali Khan</span> &nbsp;·&nbsp; For Zainishba Noor · My Forever ✦</p>
+</footer>
+
+<script>
+/* ── CURSOR MAGIC ── */
+const dot=document.getElementById('cur-dot'), ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+const isTouch = matchMedia('(pointer: coarse)').matches;
+
+if(!isTouch) {
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.transform=`translate(${mx-4}px,${my-4}px)`;
+  });
+  (function loop(){
+    rx+=(mx-rx-20)*.15; ry+=(my-ry-20)*.15;
+    ring.style.transform=`translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a, button, .quality-card, #hero-bunny, #hero-cat').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ 
+      dot.style.transform=`translate(${mx-4}px,${my-4}px) scale(1.8)`; 
+      dot.style.background='var(--glow-blue)'; 
+      dot.style.boxShadow='0 0 15px var(--glow-blue)';
+      ring.style.borderColor='rgba(0,229,255,0.1)';
+      ring.style.transform=`translate(${rx}px,${ry}px) scale(1.2)`;
+    });
+    el.addEventListener('mouseleave',()=>{ 
+      dot.style.transform=`translate(${mx-4}px,${my-4}px) scale(1)`; 
+      dot.style.background='var(--light-blue)'; 
+      dot.style.boxShadow='0 0 10px var(--glow-blue)';
+      ring.style.borderColor='var(--glow-blue)';
+      ring.style.transform=`translate(${rx}px,${ry}px) scale(1)`;
+    });
+  });
+}
+
+/* ── STAR CANVAS ── */
+const sc=document.getElementById('star-canvas');
+const sctx=sc.getContext('2d');
+let stars=[];
+function initCanvas(){ 
+  sc.width=innerWidth; sc.height=innerHeight; stars=[]; 
+  for(let i=0;i<120;i++) stars.push({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.5+.2,a:Math.random()*.6,va:(Math.random()-.5)*.008,vx:(Math.random()-.5)*.08,vy:(Math.random()-.5)*.06}); 
+}
+function drawStars(){ 
+  sctx.clearRect(0,0,sc.width,sc.height); 
+  stars.forEach(s=>{ 
+    s.x+=s.vx; s.y+=s.vy; s.a+=s.va; 
+    if(s.x<0)s.x=sc.width; if(s.x>sc.width)s.x=0; 
+    if(s.y<0)s.y=sc.height; if(s.y>sc.height)s.y=0; 
+    s.a=Math.max(.02,Math.min(.8,s.a)); 
+    sctx.beginPath(); sctx.arc(s.x,s.y,s.r,0,Math.PI*2); 
+    sctx.fillStyle=`rgba(176, 232, 255,${s.a})`; 
+    sctx.shadowBlur = 5;
+    sctx.shadowColor = '#00e5ff';
+    sctx.fill(); 
+  }); 
+  requestAnimationFrame(drawStars); 
+}
+window.addEventListener('resize',initCanvas);
+initCanvas(); drawStars();
+
+/* ── PRELOADER ── */
+const plH=document.getElementById('plHearts');
+const positions=[[10,20],[80,15],[90,60],[20,70],[50,10],[65,80]];
+positions.forEach(([l,t],i)=>{
+  const h=document.createElement('span');
+  h.className='pl-heart'; h.textContent='✦';
+  h.style.cssText=`left:${l}%;top:${t}%;animation-delay:${i*0.3}s`;
+  plH.appendChild(h);
+});
+const pl=document.getElementById('preloader');
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    pl.style.opacity='0'; pl.style.visibility='hidden';
+    setTimeout(()=>{
+      pl.style.display='none';
+      document.getElementById('navbar').style.opacity='1';
+    },800);
+  },1800);
+});
+
+/* ── MARQUEE ── */
+const items1=['Intelligence','Grace','Mystery','✦','Forever','Zainishba Noor','AUCIS','Brilliance','✦'];
+const items2=['Shahab','For Zainishba Noor','Every Month','✦','The Encounter','Prologue','✦','Soft Horizon'];
+function buildMarquee(id,items){
+  const track=document.getElementById(id);
+  [...items,...items].forEach(t=>{ 
+    const s=document.createElement('span'); 
+    s.className='marquee-item'; 
+    s.innerHTML=t.includes('✦') ? t : `${t}<span>·</span>`; 
+    track.appendChild(s); 
+  });
+}
+buildMarquee('m1',items1); buildMarquee('m2',items2);
+
+/* ── SCROLL REVEAL (REPEATING ANIMATION) ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('active');
+    } else {
+      // Jab view se bahar jaye toh active hata do taake wapas anay par dobara animate ho
+      e.target.classList.remove('active'); 
+    }
+  });
+}, {threshold: 0.1, rootMargin: "0px 0px -50px 0px"});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ── INTERACTIVE CLICK STARS ── */
+document.addEventListener('click', e => {
+  if(e.target.closest('a') || e.target.closest('button')) return;
+  const clickSymbols = ['✨', '♡', '✦', '❄'];
+  for(let i=0; i<8; i++){
+    const s = document.createElement('div');
+    s.className = 'click-star';
+    s.textContent = clickSymbols[Math.floor(Math.random() * clickSymbols.length)];
+    const angle = (i / 8) * Math.PI * 2;
+    const distance = Math.random() * 60 + 30;
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance;
+    
+    s.style.cssText = `
+      left: ${e.clientX - 10}px; 
+      top: ${e.clientY - 10}px; 
+      --tx: ${tx}px; 
+      --ty: ${ty}px; 
+      animation-delay: ${Math.random() * 0.1}s;
+      color: ${Math.random() > 0.5 ? 'var(--glow-blue)' : 'var(--light-blue)'};
+    `;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+});
+
+/* ── MOBILE NAV ── */
+function toggleMobileNav(){ document.getElementById('navMobile').classList.toggle('open'); }
+
+/* ── HERO BUNNY INTERACTION ── */
+document.getElementById('hero-bunny').addEventListener('click',(e)=>{
+  e.stopPropagation();
+  const b=document.getElementById('hero-bunny');
+  b.style.transform='scale(1.3) translateY(-20px) rotate(-15deg)';
+  setTimeout(()=>{ b.style.transform=''; },500);
+  for(let i=0;i<12;i++){
+    const h=document.createElement('div');
+    const bRect = b.getBoundingClientRect();
+    h.textContent= Math.random() > 0.5 ? '✦' : '✨';
+    h.style.cssText=`position:fixed;left:${bRect.left+60}px;top:${bRect.top+30}px;pointer-events:none;z-index:9000;font-size:${Math.random()*18+12}px; color: var(--glow-blue); text-shadow: 0 0 10px var(--glow-blue);`;
+    document.body.appendChild(h);
+    h.animate([{transform:'translate(0,0) scale(0)',opacity:1},{transform:`translate(${(Math.random()-.5)*180}px,${-Math.random()*150-30}px) scale(1.5) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1200,easing:'cubic-bezier(0.2, 0.8, 0.2, 1)'}).onfinish=()=>h.remove();
+  }
+});
+</script>
+</body>
+</html>

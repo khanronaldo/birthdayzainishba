@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>The Perpetual Moon | Final Chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@100;200;300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+:root {
+  --bg-dark: #03060a;
+  --light-blue: #b0e8ff;
+  --glow-blue: #00e5ff;
+  --text-main: #f8fafc;
+  --text-muted: #8cd6f5;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+#cur-dot { width: 8px; height: 8px; background: var(--light-blue); box-shadow: 0 0 10px var(--glow-blue); border-radius: 50%; position: fixed; top:0; left:0; pointer-events: none; z-index: 9999; }
+#cur-ring { width: 38px; height: 38px; border: 1.5px solid var(--glow-blue); border-radius: 50%; position: fixed; top:0; left:0; pointer-events: none; z-index: 9998; transition: transform 0.1s; }
+
+@media (pointer: coarse) {
+  body { cursor: auto !important; }
+  #cur-dot, #cur-ring { display: none !important; }
+}
+
+/* ── NOISE & CANVAS ── */
+.noise { position: fixed; inset:0; pointer-events: none; z-index: 1; opacity: .04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+#star-canvas { position: fixed; inset:0; pointer-events: none; z-index: 0; }
+
+/* ── PRELOADER ── */
+#preloader { position: fixed; inset:0; z-index: 99999; background: var(--bg-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease; }
+.hb-heart { font-size: 4rem; color: var(--glow-blue); animation: heartBeat 1.2s infinite; filter: drop-shadow(0 0 15px var(--glow-blue)); }
+@keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 25px; left: 50%; transform: translateX(-50%); z-index: 500;
+  padding: 0.8rem 2rem; display: flex; align-items: center; justify-content: space-between;
+  background: rgba(6,11,20,0.5); backdrop-filter: blur(15px); 
+  border: 1px solid rgba(0,229,255,0.2); border-radius: 50px;
+  width: 90%; max-width: 900px;
+}
+.back-link { text-decoration: none; color: var(--light-blue); display: flex; align-items: center; gap: .6rem; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; transition: .3s; }
+.back-link:hover { color: #fff; text-shadow: 0 0 10px var(--glow-blue); }
+
+/* ── BG NUMBER ── */
+.bg-number { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Cormorant Garamond', serif; font-size: clamp(15rem, 40vw, 40rem); font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(0,229,255,0.1); pointer-events: none; z-index: 0; }
+
+/* ── LETTER CARD (DARK GLASS) ── */
+.letter-card {
+  max-width: 650px; width: 90%;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(25px);
+  border-radius: 20px;
+  padding: 5rem 4rem;
+  position: relative;
+  border: 1px solid rgba(0,229,255,0.1);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+  opacity: 0; transform: translateY(50px);
+  transition: 1.5s cubic-bezier(.22,1,.36,1);
+  z-index: 10;
+}
+.letter-card.show { opacity: 1; transform: translateY(0); }
+
+.wax-seal {
+  width: 75px; height: 75px;
+  background: var(--bg-dark);
+  border: 2px solid var(--glow-blue);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: absolute; top: -37px; left: 50%; transform: translateX(-50%);
+  box-shadow: 0 0 20px rgba(0,229,255,0.4);
+  color: var(--glow-blue); font-size: 2rem;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--glow-blue), #fff, var(--glow-blue));
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+.letter-h { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--text-main); line-height: 1.8; margin-bottom: 1.5rem; }
+.letter-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--light-blue); border-left: 2px solid var(--glow-blue); padding-left: 1.5rem; margin: 2rem 0; background: rgba(0,229,255,0.05); padding: 1.5rem; border-radius: 0 15px 15px 0; }
+
+.signature { font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--glow-blue); margin-top: 2rem; }
+
+/* MAGIC BUTTON */
+.magic-btn {
+  background: rgba(0,229,255,0.1); color: #fff; padding: 1rem 2.5rem;
+  border: 1px solid var(--glow-blue); border-radius: 100px;
+  font-size: .75rem; letter-spacing: .3em; text-transform: uppercase;
+  margin-top: 2rem; transition: .4s;
+}
+.magic-btn:hover { background: var(--glow-blue); color: var(--bg-dark); box-shadow: 0 0 30px var(--glow-blue); transform: translateY(-5px); }
+
+/* ANIMALS */
+.floater { position: fixed; pointer-events: none; z-index: 5; opacity: 0.6; filter: drop-shadow(0 0 10px rgba(0,229,255,0.2)); }
+
+@media(max-width: 600px) {
+  .letter-card { padding: 3.5rem 1.5rem; width: 95%; }
+  .bg-number { font-size: 18rem; }
+  nav { top: 15px; }
+  #returnLink { flex-direction: column; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<div class="noise"></div>
+<canvas id="star-canvas"></canvas>
+
+<div id="preloader">
+  <div class="hb-heart">♡</div>
+  <div class="hb-text shimmer-text" style="margin-top:20px; letter-spacing:.4em;">THE FINAL CHAPTER</div>
+</div>
+
+<div class="bg-number">∞</div>
+
+
+
+<div class="floater" style="left:5%; top:15%; transform: rotate(-10deg);">
+  <svg width="80" height="80" viewBox="0 0 80 80">
+    <circle cx="40" cy="45" r="25" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.5"/>
+    <circle cx="40" cy="30" r="15" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+    <path d="M30 20 Q25 0 32 0 Q38 0 35 20" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+    <path d="M50 20 Q55 0 48 0 Q42 0 45 20" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<main id="hero" style="min-height: 100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 5rem 1rem;">
+  
+  <div class="letter-card" id="letter">
+    <div class="wax-seal">◈</div>
+
+    <div style="text-align:center; color:var(--glow-blue); font-size:.7rem; letter-spacing:.5em; margin-bottom:2rem; text-transform:uppercase;">
+       A Promise &nbsp;·&nbsp; From My Heart to Yours
+    </div>
+
+    <p class="letter-h">
+      Zainishba Noor, I have loved you in ways that words were never quite built to carry — quietly, completely, with every part of who I am.
+    </p>
+
+    <p class="letter-h">
+      I don't just want to be someone you remember. I want to be the person you come home to, the one who stands beside you in every chapter, every storm, every ordinary Tuesday. I want to marry you — not as a grand gesture, but as the most certain decision I have ever made.
+    </p>
+
+    <div class="letter-quote">
+      "Whatever our souls are made of, his and hers are the same."
+      <br><small style="font-size:.7rem; opacity:.7; text-transform:uppercase; letter-spacing:.1em;">— Emily Brontë</small>
+    </div>
+
+    <div class="signature">Shahabuddin</div>
+    <div style="font-size:.65rem; color:var(--text-muted); letter-spacing:.2em; margin-top:5px;">THE ONE WHO LOVES YOU · FOREVER</div>
+
+    <div style="text-align:center;">
+      <button class="magic-btn" onclick="rainLove()">
+        Tap for Magic ✨
+      </button>
+    </div>
+  </div>
+
+  <div id="returnLink" style="margin-top: 3rem; opacity:0; transition:2s; display:flex; gap:2rem;">
+    <a href="index.html" style="color:var(--text-muted); text-decoration:none; font-size:.7rem; letter-spacing:.2em;">← MAIN MENU</a>
+    <a href="letter.html" style="color:var(--glow-blue); text-decoration:none; font-size:.7rem; letter-spacing:.2em; font-weight:700;">READ THE LETTER →</a>
+  </div>
+</main>
+
+<script>
+/* ── STAR CANVAS ── */
+const sc=document.getElementById('star-canvas');
+const sctx=sc.getContext('2d');
+let stars=[];
+function initCanvas(){ 
+  sc.width=innerWidth; sc.height=innerHeight; stars=[]; 
+  for(let i=0;i<120;i++) stars.push({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.5,a:Math.random(),va:Math.random()*0.02}); 
+}
+function drawStars(){ 
+  sctx.clearRect(0,0,sc.width,sc.height); 
+  stars.forEach(s=>{ 
+    s.a += s.va; if(s.a>1 || s.a<0) s.va*=-1;
+    sctx.beginPath(); sctx.arc(s.x,s.y,s.r,0,Math.PI*2); 
+    sctx.fillStyle=`rgba(0, 229, 255, ${Math.abs(s.a)})`; 
+    sctx.fill(); 
+  }); 
+  requestAnimationFrame(drawStars); 
+}
+window.addEventListener('resize',initCanvas);
+initCanvas(); drawStars();
+
+/* ── CURSOR ── */
+const dot=document.getElementById('cur-dot'), ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{ 
+  mx=e.clientX; my=e.clientY; 
+  dot.style.transform=`translate(${mx-4}px,${my-4}px)`; 
+});
+(function loop(){ 
+  rx+=(mx-rx-19)*.15; ry+=(my-ry-19)*.15; 
+  ring.style.transform=`translate(${rx}px,${ry}px)`; 
+  requestAnimationFrame(loop); 
+})();
+
+/* ── PRELOADER & SHOW ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').style.opacity = '0'; 
+    setTimeout(() => {
+      document.getElementById('preloader').style.display = 'none';
+      document.getElementById('letter').classList.add('show');
+      setTimeout(() => document.getElementById('returnLink').style.opacity = '1', 1000);
+    }, 800);
+  }, 1800);
+});
+
+/* ── CONFETTI MAGIC ── */
+function rainLove() {
+  const colors = ['#00e5ff', '#ffffff', '#b0e8ff', '#0097a7'];
+  confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: colors });
+  setTimeout(() => {
+    confetti({ particleCount: 50, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+    confetti({ particleCount: 50, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+  }, 200);
+}
+
+/* ── CLICK STARS ── */
+document.addEventListener('click', e => {
+  if(e.target.closest('button') || e.target.closest('a')) return;
+  for(let i=0; i<6; i++){
+    const s = document.createElement('div');
+    s.style.cssText = `position:fixed; left:${e.clientX}px; top:${e.clientY}px; color:var(--glow-blue); pointer-events:none; z-index:9999; font-size:12px;`;
+    s.textContent = '✦';
+    const angle = (i/6)*Math.PI*2;
+    const tx = Math.cos(angle)*50, ty = Math.sin(angle)*50;
+    document.body.appendChild(s);
+    s.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${tx}px,${ty}px) scale(0)`, opacity: 0 }
+    ], { duration: 800, easing: 'ease-out' }).onfinish = () => s.remove();
+  }
+});
+</script>
+</body>
+</html>

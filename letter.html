@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>To Zainishba Noor ✦ Words Unspoken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Montserrat:wght@100;200;300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg-dark: #03060a;
+  --glow-cyan: #00e5ff;
+  --text-main: #f8fafc;
+  --text-muted: #8cd6f5;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(0, 229, 255, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg-dark); color: var(--text-main); font-family: 'Montserrat', sans-serif; overflow-x: hidden; cursor: none; }
+
+/* ── CURSOR ── */
+#cur-dot { width: 8px; height: 8px; background: var(--glow-cyan); box-shadow: 0 0 10px var(--glow-cyan); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; }
+#cur-ring { width: 38px; height: 38px; border: 1.5px solid var(--glow-cyan); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transition: transform 0.1s; }
+
+@media (pointer: coarse) {
+  body { cursor: auto !important; }
+  #cur-dot, #cur-ring { display: none !important; }
+}
+
+/* ── PRELOADER ── */
+#preloader { position: fixed; inset: 0; z-index: 99999; background: var(--bg-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease; }
+.env-scene { position: relative; width: 120px; height: 80px; }
+.env-body { width: 100%; height: 100%; border: 2px solid var(--glow-cyan); border-radius: 4px; position: relative; box-shadow: 0 0 20px rgba(0, 229, 255, 0.2); }
+.env-flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-top: 45px solid var(--glow-cyan); transform-origin: top; animation: flapOpen 1.2s ease forwards 0.5s; opacity: 0.8; }
+@keyframes flapOpen { to { transform: rotateX(-180deg); opacity: 0.3; } }
+.pl-label { margin-top: 40px; font-size: .7rem; letter-spacing: .5em; color: var(--glow-cyan); text-transform: uppercase; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 25px; left: 50%; transform: translateX(-50%); z-index: 500;
+  padding: 0.8rem 2rem; display: flex; align-items: center; justify-content: space-between;
+  background: rgba(6,11,20,0.5); backdrop-filter: blur(15px); 
+  border: 1px solid var(--glass-border); border-radius: 50px;
+  width: 90%; max-width: 900px;
+}
+.back-link { text-decoration: none; color: var(--text-muted); font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; transition: .3s; }
+.back-link:hover { color: #fff; text-shadow: 0 0 10px var(--glow-cyan); }
+
+/* ── NOISE & CANVAS ── */
+.noise { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+#star-canvas { position: fixed; inset:0; z-index: 0; pointer-events: none; }
+
+/* ── HEADER ── */
+#page-header { padding: 8rem 2rem 2rem; text-align: center; position: relative; z-index: 10; }
+.page-title { font-family: 'Dancing Script', cursive; font-size: clamp(3.5rem, 8vw, 6rem); color: var(--text-main); text-shadow: 0 0 30px rgba(0,229,255,0.3); }
+.page-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--text-muted); margin-top: 10px; }
+
+/* ── LETTER CARD ── */
+.letter-outer { max-width: 800px; margin: 0 auto; position: relative; z-index: 10; }
+.letter-paper {
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 5rem 4rem;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Margin Line */
+.margin-line { position: absolute; left: 3.5rem; top: 0; bottom: 0; width: 1px; background: rgba(0,229,255,0.1); }
+
+.letter-date { text-align: right; font-size: .75rem; color: var(--glow-cyan); letter-spacing: .2em; margin-bottom: 3rem; text-transform: uppercase; }
+.letter-salutation { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin-bottom: 2.5rem; color: var(--glow-cyan); }
+.letter-body p { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 2; color: var(--text-main); margin-bottom: 1.8rem; }
+.letter-highlight { color: var(--glow-cyan); font-weight: 600; text-shadow: 0 0 10px rgba(0,229,255,0.2); }
+
+/* Cursor Animation */
+.tw-cursor { display: inline-block; width: 2px; height: 1.2em; background: var(--glow-cyan); box-shadow: 0 0 8px var(--glow-cyan); vertical-align: middle; animation: blink .8s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.letter-signature { margin-top: 3.5rem; font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--glow-cyan); }
+.letter-sig-sub { font-size: .65rem; color: var(--text-muted); letter-spacing: .2em; margin-top: 8px; text-transform: uppercase; }
+
+/* Side Quotes for Desktop */
+.side-quotes { position: absolute; right: -260px; top: 100px; width: 220px; display: flex; flex-direction: column; gap: 3rem; }
+.side-quote { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: var(--text-muted); border-left: 1px solid var(--glow-cyan); padding-left: 1rem; line-height: 1.6; }
+
+/* CTA BUTTONS */
+.page-cta { text-align: center; padding: 6rem 2rem; position: relative; z-index: 10; }
+.btn-p { 
+  background: rgba(0,229,255,0.1); border: 1px solid var(--glow-cyan); color: #fff;
+  padding: 1rem 2.5rem; border-radius: 100px; text-decoration: none; font-size: .7rem; letter-spacing: .2em; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 10px; transition: .4s;
+}
+.btn-p:hover { background: var(--glow-cyan); color: #000; box-shadow: 0 0 30px var(--glow-cyan); transform: translateY(-5px); }
+
+@media(max-width: 1100px) { .side-quotes { display: none; } }
+@media(max-width: 768px) {
+  .letter-paper { padding: 3.5rem 1.5rem; border-radius: 15px; }
+  .margin-line { left: 1.2rem; }
+  nav { top: 15px; }
+  #page-header { padding: 7rem 1.5rem 1.5rem; }
+}
+@media(max-width: 480px) {
+  .letter-paper { padding: 3rem 1.2rem; }
+  .letter-body p { font-size: 1.1rem; line-height: 1.9; }
+  .letter-signature { font-size: 2.5rem; }
+  .page-cta { padding: 4rem 1.5rem; }
+  .btn-p { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<canvas id="star-canvas"></canvas>
+<div class="noise"></div>
+
+<div id="preloader">
+  <div class="env-scene">
+    <div class="env-body">
+      <div class="env-flap"></div>
+    </div>
+  </div>
+  <div class="pl-label">UNSEALING YOUR LETTER</div>
+</div>
+
+
+<header id="page-header">
+  <h1 class="page-title">To Zainishba Noor...</h1>
+  <p class="page-sub">Because some feelings are better written than spoken.</p>
+</header>
+
+<section id="letter-section" style="padding: 2rem 1rem 8rem;">
+  <div class="letter-outer">
+    <div class="side-quotes">
+      <div class="side-quote">"She is clothed in strength and dignity..." <br><small>— Proverbs</small></div>
+      <div class="side-quote">"A great soul is forged in the quiet fire of experience." <br><small>— Aurelius</small></div>
+    </div>
+
+    <div class="letter-paper">
+      <div class="margin-line"></div>
+      <div class="letter-date">Written from the Heart &nbsp;·&nbsp; For Always</div>
+      <div class="letter-salutation">Dear Zainishba Noor,</div>
+
+      <div class="letter-body" id="letterBody">
+        <p id="lp0"></p>
+        <p id="lp1"></p>
+        <p id="lp2"></p>
+        <p id="lp3"></p>
+        <p id="lp4"></p>
+        <p id="lp5" style="font-style: italic; color: var(--text-muted);"></p>
+      </div>
+
+      <div class="letter-signature" id="sig" style="opacity:0; transform:translateY(20px); transition: 1s;">
+        Shahabuddin
+        <div class="letter-sig-sub">AUCIS · The One Who Loves You · Forever</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-cta">
+  <h2 style="font-family:'Cormorant Garamond'; font-size:2rem; margin-bottom:2rem; font-weight:300;">A look back at <em>us.</em></h2>
+  <a href="memories.html" class="btn-p">
+    CONTINUE TO MEMORIES ✦
+  </a>
+</div>
+
+<script>
+/* ── STAR CANVAS ── */
+const sc=document.getElementById('star-canvas');
+const sctx=sc.getContext('2d');
+let stars=[];
+function initCanvas(){ 
+  sc.width=innerWidth; sc.height=innerHeight; stars=[]; 
+  for(let i=0;i<100;i++) stars.push({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.2,a:Math.random(),va:Math.random()*0.02}); 
+}
+function drawStars(){ 
+  sctx.clearRect(0,0,sc.width,sc.height); 
+  stars.forEach(s=>{ 
+    s.a+=s.va; if(s.a>1||s.a<0)s.va*=-1;
+    sctx.beginPath(); sctx.arc(s.x,s.y,s.r,0,Math.PI*2); 
+    sctx.fillStyle=`rgba(0, 229, 255, ${Math.abs(s.a)})`; 
+    sctx.fill(); 
+  }); 
+  requestAnimationFrame(drawStars); 
+}
+window.addEventListener('resize',initCanvas);
+initCanvas(); drawStars();
+
+/* ── CURSOR ── */
+const dot=document.getElementById('cur-dot'), ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; dot.style.transform=`translate(${mx-4}px,${my-4}px)`; });
+(function loop(){ rx+=(mx-rx-19)*.15; ry+=(my-ry-19)*.15; ring.style.transform=`translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
+
+/* ── TYPEWRITER LOGIC ── */
+const paragraphs = [
+  'From the moment I met you, something shifted in me — quietly, permanently. You were not what I expected. You were more. And the longer I have known you, the more certain I have become of something I do not say lightly.',
+  'I love you, Zainishba Noor. Not as a passing feeling, not as a comfortable habit — but as a <span class="letter-highlight">deep and deliberate choice</span> I make every single day. You are the kind of person a person chooses, and chooses again.',
+  'I have thought about our future more than I have admitted. I see you in it — not as a dream, but as the most real thing I have ever wanted. I want to be the one who stands beside you, who chooses you in every season, who builds something lasting with you.',
+  'I want to marry you. I say that not to overwhelm you, but because it is the most honest thing I have ever felt. You deserve someone who is certain, and I am <span class="letter-highlight">certain of you</span>.',
+  'Whatever comes next, know this: you are loved — completely, patiently, and without condition. Not for what you achieve, but for who you are in the quiet moments when no one else is watching.',
+  '"I have waited for this opportunity for more than half a century, to repeat to you once again my vow of eternal fidelity and everlasting love." — <span class="letter-highlight">Gabriel García Márquez</span>'
+];
+
+function typeParagraph(idx) {
+  if(idx >= paragraphs.length) {
+    const sig = document.getElementById('sig');
+    sig.style.opacity = '1'; sig.style.transform = 'translateY(0)';
+    return;
+  }
+  const el = document.getElementById('lp' + idx);
+  const html = paragraphs[idx];
+  let i = 0;
+  let current = "";
+  let isTag = false;
+
+  function type() {
+    if(i < html.length) {
+      let char = html.charAt(i);
+      if(char === '<') isTag = true;
+      current += char;
+      if(char === '>') isTag = false;
+      i++;
+      if(isTag) type();
+      else {
+        el.innerHTML = current + '<span class="tw-cursor"></span>';
+        setTimeout(type, 15);
+      }
+    } else {
+      el.innerHTML = html;
+      setTimeout(() => typeParagraph(idx + 1), 500);
+    }
+  }
+  type();
+}
+
+/* ── PRELOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').style.opacity = '0';
+    setTimeout(() => {
+      document.getElementById('preloader').style.display = 'none';
+      typeParagraph(0);
+    }, 800);
+  }, 2500);
+});
+</script>
+</body>
+</html>
